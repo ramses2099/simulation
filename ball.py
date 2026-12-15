@@ -21,7 +21,11 @@ class Ball(pg.sprite.Sprite):
         self.radius = radius
         self.color = color
         self.width = width
-
+        self.image = pg.Surface((self.radius, self.radius), pg.SRCALPHA)
+        self.rect = self.image.get_rect(
+            center=(round(self.position.x), round(self.position.y))
+        )
+    
     def draw(self, surface: pg.Surface) -> None:
         pg.draw.circle(surface, self.color, self.position, self.radius)
         pg.draw.circle(surface, WHITE, self.position, self.radius, self.width)

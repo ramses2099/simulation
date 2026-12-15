@@ -1,5 +1,6 @@
 # Example file showing a basic pygame "game loop"
 import pygame as pg
+import random
 from constants import (
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
@@ -7,8 +8,8 @@ from constants import (
     BG,
     FPS,
 )
-
-from ball import Ball
+from utils import randomColor, randomRadius, randomVector2
+from box import Box
 
 # pygame setup
 pg.init()
@@ -20,7 +21,15 @@ running: bool = True
 
 
 # SETTINGS
-b1 = Ball(pg.math.Vector2(250, 250), pg.math.Vector2(2.5, 2), 25, (255, 0, 0), 3)
+box_group: pg.sprite.Group = pg.sprite.Group()
+
+for x in range(10):
+    position: pg.math.Vector2 = randomVector2(0, SCREEN_WIDTH)
+    velocity: pg.math.Vector2 = randomVector2(2, 3)
+    color: tuple[int, int, int] = randomColor()
+    size: tuple[int, int] = (random.randint(10, 25), random.randint(10, 25))
+    box = Box(position, velocity, color, size)
+    box_group.add(box)
 
 
 while running:
@@ -53,10 +62,10 @@ while running:
     screen.fill(BG)
 
     # UPDATE
-    b1.update()
+    box_group.update()
 
     # RENDER
-    b1.draw(screen)
+    box_group.draw(screen)
 
     # flip() the display to put your work on screen
     pg.display.flip()
