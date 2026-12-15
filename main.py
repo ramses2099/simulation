@@ -20,7 +20,7 @@ running: bool = True
 
 
 # SETTINGS
-b1 = Ball(pg.math.Vector2(250, 250), 25, (255, 0, 0), 3)
+b1 = Ball(pg.math.Vector2(250, 250), pg.math.Vector2(2.5, 2), 25, (255, 0, 0), 3)
 
 
 while running:
@@ -53,6 +53,7 @@ while running:
     screen.fill(BG)
 
     # UPDATE
+    b1.update()
 
     # RENDER
     b1.draw(screen)
