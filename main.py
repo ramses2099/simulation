@@ -8,6 +8,8 @@ from constants import (
     FPS,
 )
 
+from ball import Ball
+
 # pygame setup
 pg.init()
 screen: pg.Surface = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -15,6 +17,10 @@ pg.display.set_caption(TITLE)
 # create clock for maintaining frame rate
 clock = pg.time.Clock()
 running: bool = True
+
+
+# SETTINGS
+b1 = Ball(pg.math.Vector2(250, 250), 25, (255, 0, 0), 3)
 
 
 while running:
@@ -48,11 +54,9 @@ while running:
 
     # UPDATE
 
-
-
     # RENDER
+    b1.draw(screen)
 
-    
     # flip() the display to put your work on screen
     pg.display.flip()
 
