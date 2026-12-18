@@ -5,11 +5,13 @@ from constants import (
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     TITLE,
+    PATH_IMAGES,
     BG,
     FPS,
 )
-from utils import randomColor, randomRadius, randomVector2
-from box import Box
+from utils import randomVector2, randomImage
+from ball import Ball
+from entities import Player
 
 # pygame setup
 pg.init()
@@ -19,20 +21,29 @@ pg.display.set_caption(TITLE)
 clock = pg.time.Clock()
 running: bool = True
 
-
 # SETTINGS
-box_group: pg.sprite.Group = pg.sprite.Group()
+# image: pg.Surface = pg.image.load("assets/images/ball.png").convert_alpha()
+# image = scale_img(image, BALL_SCALE)
+# GROUPS
+ball_group: pg.sprite.Group = pg.sprite.Group()
+player_group: pg.sprite.GroupSingle = pg.sprite.GroupSingle()
 
 for x in range(10):
-    position: pg.math.Vector2 = randomVector2(0, SCREEN_WIDTH)
+    position: pg.math.Vector2 = randomVector2(20, SCREEN_WIDTH - 20)
     velocity: pg.math.Vector2 = randomVector2(2, 3)
-    color: tuple[int, int, int] = randomColor()
-    size: tuple[int, int] = (random.randint(10, 25), random.randint(10, 25))
-    box = Box(position, velocity, color, size)
-    box_group.add(box)
+    image: pg.Surface = randomImage()
+    b1: Ball = Ball(image, randomVector2(0, SCREEN_WIDTH), randomVector2(2, 3))
+    ball_group.add(b1)
 
+b1: Ball = Ball(image, randomVector2(0, SCREEN_WIDTH), randomVector2(2, 3))
+ball_group.add(b1)
+
+p1: Player = Player("assets/images/ball1.png", (250, 250))
+player_group.add(p1)
 
 while running:
+    dt: float = clock.tick(FPS) / 1000.0  # limits FPS to 60
+
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
     for event in pg.event.get():
@@ -60,16 +71,18 @@ while running:
 
     # fill the screen with a color to wipe away anything from last frame
     screen.fill(BG)
+    keys: pg.key.ScancodeWrapper = pg.key.get_pressed()
 
     # UPDATE
-    box_group.update()
+    ball_group.update()
+    p1.update(dt, keys)
 
     # RENDER
-    box_group.draw(screen)
+    ball_group.draw(screen)
+    player_group.draw(screen)
 
     # flip() the display to put your work on screen
     pg.display.flip()
 
-    clock.tick(FPS)  # limits FPS to 60
 
 pg.quit()
